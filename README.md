@@ -1,12 +1,14 @@
-# Spring Boot Schema-Based Validation
+Spring Boot Schema-Based Validation — WebFlux Legacy
 
-A high-performance, schema-based validation framework for Spring Boot applications that provides superior flexibility,
-performance, and developer experience compared to standard Bean Validation (JSR-380).
+Archived — No longer maintained
+
+This project has been discontinued and is preserved for historical reference only. It is not recommended for production use or new development.
+
+A coroutine-first, schema-based validation framework for Spring Boot WebFlux, designed around precomputed validation schemas, cached field accessors, declarative constraints, and structured validation errors.
 
 ## Overview
 
-This library is a complete validation solution for Spring Boot applications that improves upon the built-in validation
-mechanisms in several key ways:
+This project represents an earlier implementation of the validation architecture that later evolved into Validata.
 
 - **Schema-based**: Generates optimized validation schemas at startup or runtime
 - **High-performance**: Precomputes field accessors and avoids reflection in the hot path
@@ -38,7 +40,6 @@ Perfect for applications with complex validation requirements, high performance 
 - [Error Handling](#error-handling)
 - [Extending the Framework](#extending-the-framework)
 - [Performance Considerations](#performance-considerations)
-- [Why Use This Framework?](#why-use-this-framework)
 
 ## Features
 
@@ -732,24 +733,6 @@ class UniqueEmailValidator(
 - **Zero-copy collections**: `CollectionUtils.normalizeList` avoids element copies when possible
 - **Error deduplication**: Removes duplicate errors by `(path, code, location)` tuple
 - **Group filtering**: Efficient set-intersection check skips non-matching constraints
-
-## Why Use This Framework?
-
-### Comparison with Standard Bean Validation
-
-| Feature | This Framework | Bean Validation (JSR-380) |
-|---------|---------------|--------------------------|
-| **Runtime reflection** | None — precomputed accessors | Every validation call |
-| **Schema generation** | Once at startup, cached | On each validation |
-| **Error structure** | API-ready `ApiError` with paths, codes, locations | `ConstraintViolation` requires mapping |
-| **Dynamic validation** | First-class `validate<T>()` API | Difficult to implement |
-| **Error messages** | Optional per-constraint `message` property | Requires `MessageSource` config |
-| **Validation groups** | First-class with `OnCreate`/`OnUpdate`/custom | Available but verbose |
-| **Manual validation** | Fluent `ApiErrorCollector` API | Limited programmatic API |
-| **Cross-field rules** | `@EqualTo`, `@GreaterThan`, conditional `@Required` | Requires class-level validator |
-| **WebFlux support** | Native `Mono`/`Flux`/`Flow`/`suspend` | Limited reactive integration |
-| **Collection validation** | `@Distinct`, `@ArraySize`, nested array paths | Basic `@Size`/`@NotEmpty` |
-| **Custom constraints** | Simple: annotation + metadata + validator | Complex: annotation + validator + message keys |
 
 ### Ideal For
 
