@@ -1,8 +1,8 @@
 Spring Boot Schema-Based Validation — WebFlux Legacy
 
-Archived — No longer maintained
-
-This project has been discontinued and is preserved for historical reference only. It is not recommended for production use or new development.
+> Archived — No longer maintained
+>
+> This project has been discontinued and is preserved for historical reference only. It is not recommended for production use or new development.
 
 A coroutine-first, schema-based validation framework for Spring Boot WebFlux, designed around precomputed validation schemas, cached field accessors, declarative constraints, and structured validation errors.
 
